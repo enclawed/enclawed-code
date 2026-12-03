@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.enclawed-dev/
+
+# The benchmark harness lives in its own repository, enclawed/codenclawed-bench.
+benchmarks/
+
+# The framework build the npm package ships (prepack: build-dev-framework.mjs --shipped).
+/framework/
+/.framework-build-*/
