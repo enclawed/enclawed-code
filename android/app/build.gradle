@@ -1,0 +1,83 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id "com.android.application"
+}
+
+// The app's version is Enclawed Code's: the repository's package.json "version".
+def pkg = new JsonSlurper().parse(new File(rootDir, "../package.json"))
+def ecwVersion = pkg.version as String
+def m = (ecwVersion =~ /^(\d+)\.(\d+)\.(\d+)/)
+if (!m.find()) {
+    throw new GradleException("package.json version '${ecwVersion}' is not major.minor.patch")
+}
+def ecwVersionCode = (m.group(1) as int) * 10000 + (m.group(2) as int) * 100 + (m.group(3) as int)
+
+// Release signing: the key stays outside the repository; scripts/build-android.sh passes where it is.
+def keystorePath = System.getenv("ECW_KEYSTORE")
+def keystorePassFile = System.getenv("ECW_KEYSTORE_PASS_FILE")
+
+android {
+    namespace "com.enclawed.code"
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "com.enclawed.code"
+        minSdk 26
+        targetSdk 35
+        versionCode ecwVersionCode
+        versionName ecwVersion
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath && keystorePassFile) {
+                def pass = new File(keystorePassFile).text.trim()
+                storeFile file(keystorePath)
+                storePassword pass
+                keyAlias "enclawedcode"
+                keyPassword pass
+                // v2 for every supported phone, v3 so the key can be rotated later.
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath && keystorePassFile) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.assets.srcDirs += layout.buildDirectory.dir("generated/legal").get().asFile
+    }
+
+    dependenciesInfo {
+        // No dependency metadata blob signed into the APK.
+        includeInApk false
+        includeInBundle false
+    }
+}
+
+// LICENSE ships inside the app (About screen), copied from the repository root.
+def copyLegal = tasks.register("copyLegal", Copy) {
+    from(new File(rootDir, "../LICENSE"))
+    into(layout.buildDirectory.dir("generated/legal"))
+}
+tasks.named("preBuild") { dependsOn copyLegal }
+
+dependencies {
+    implementation "com.journeyapps:zxing-android-embedded:4.3.0"
+    testImplementation "junit:junit:4.13.2"
+}
