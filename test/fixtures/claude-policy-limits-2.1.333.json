@@ -1,0 +1,15 @@
+{
+  "claudeCode": "2.1.333",
+  "file": "<config dir>/policy-limits.json",
+  "verified": "2026-11-30: read in the 2.1.333 binary: the same schema as 2.1.332 (the same top-level keys and fields) and the same readers up to minified names (feature gates, compliance regime names, notices, the served skill and computer-use lists), plus one more feature-gate reader (a restriction denied by hinted keys); none of it is merged into settings, env, hooks, the sandbox, the shell or the Bash tool's environment",
+  "keys": [
+    "restrictions",
+    "compliance_taints",
+    "monitoring_notice",
+    "defaults",
+    "core_skills",
+    "computer_use_apps",
+    "artifact_create_notice",
+    "upcoming_minimum_version"
+  ]
+}

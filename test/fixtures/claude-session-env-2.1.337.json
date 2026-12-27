@@ -1,0 +1,6 @@
+{
+  "claudeCode": "2.1.337",
+  "verified": "2026-12-08: the 2.1.337 binary's session-env file-name pattern and event ranks are the same as 2.1.334's (extracted from the binary and compared by test/session-env-order.test.mjs); only the pattern and ranks are verified for this version",
+  "pattern": "/^(setup|sessionstart|cwdchanged|filechanged)-hook-(\\d+)\\.sh$/",
+  "rank": "{setup:0,sessionstart:1,cwdchanged:2,filechanged:3}"
+}

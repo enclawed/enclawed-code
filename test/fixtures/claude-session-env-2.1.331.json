@@ -1,0 +1,6 @@
+{
+  "claudeCode": "2.1.331",
+  "verified": "2026-11-28: read in the 2.1.331 binary (k$n): CLAUDE_ENV_FILE first, then the session-env files whose names match the pattern, sorted by the event's rank, then by the hook index as a number (parseInt), each trimmed and joined with newlines; no other file in the directory is read",
+  "pattern": "/^(setup|sessionstart|cwdchanged|filechanged)-hook-(\\d+)\\.sh$/",
+  "rank": "{setup:0,sessionstart:1,cwdchanged:2,filechanged:3}"
+}

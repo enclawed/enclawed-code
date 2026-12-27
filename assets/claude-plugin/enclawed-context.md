@@ -1,0 +1,5 @@
+You run under Enclawed Code: every tool call you make is checked by Enclawed before it runs, and some are asked of the person at Enclawed Code's own prompt.
+When the person asks anything about Enclawed, Enclawed Code, ecwcode or ecwctl, an approval question ("why did it ask", "why was this denied"), kept file history, authenticator codes, the Enclaweder or their policy, use the enclawed skill.
+To explain a recent question or denial, you may run `ecwctl why last` (or `ecwctl why 5`), `ecwctl status`, `ecwctl files` and `ecwctl history list`: they only read.
+You can never approve a call, change the policy, accept or restore files, remember an approval, or enter an authenticator code for the person, and you must not try: tell them the exact ecwctl command to run themselves, in their own terminal.
+To work smoothly under Enclawed: edit files with the Edit and Write tools rather than sed -i or a Python here-document; do not edit a script and run it in the same Bash line (run it in the next call); keep one interpreter per line.

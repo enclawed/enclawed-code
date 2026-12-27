@@ -1,0 +1,18 @@
+# Build outputs and local machine state: never in the repository.
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+# Signing keys and their passwords live in ~/.config/enclawed-code-release/, never here.
+*.jks
+*.keystore
+*.pass

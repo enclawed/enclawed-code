@@ -1,0 +1,15 @@
+{
+  "claudeCode": "2.1.334",
+  "file": "<config dir>/policy-limits.json",
+  "verified": "2026-12-08: the 2.1.334 binary's policy-limits schema has the same top-level keys as 2.1.333 (extracted from the binary and compared by test/policy-limits.test.mjs); the 2.1.333 binary was no longer installed to compare its readers, so only the schema's keys are verified for this version",
+  "keys": [
+    "restrictions",
+    "compliance_taints",
+    "monitoring_notice",
+    "defaults",
+    "core_skills",
+    "computer_use_apps",
+    "artifact_create_notice",
+    "upcoming_minimum_version"
+  ]
+}
